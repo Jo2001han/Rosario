@@ -93,7 +93,8 @@ summary{cursor:pointer;padding:12px 4px;min-height:44px}.tema>summary{color:var(
 #abre-aa{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;width:44px;height:44px;padding:0;margin:0;border-radius:50%;background:none;border:1px solid var(--oro);color:var(--oro);font-size:17px}
 #aa{width:90%;max-width:360px;border:2px solid var(--oro);border-radius:20px;background:var(--f2,#14203a);color:#fff;text-align:center;padding:16px 12px}#aa::backdrop{background:rgba(0,0,0,.7)}#aa h2{font-size:19px;margin:6px 0 10px}
 .tallas{display:flex;gap:6px;justify-content:center}.tallas button{font-size:16px;padding:9px 12px;margin:0;background:none;border:1px solid var(--oro);color:#fff}.tallas button[aria-pressed=true]{background:var(--oro);color:#14203a}#aa .muestra{font-size:var(--letra,26px);line-height:1.4;min-height:3em;margin:14px 0}
-</style></head><body>
+</style><meta property="og:title" content="Santo Rosario 🌹"><meta property="og:description" content="Descansa el corazón junto a María."><meta property="og:image" content="https://jo2001han.github.io/Rosario/icono-512.png"><meta property="og:url" content="https://jo2001han.github.io/Rosario/"><meta property="og:type" content="website">
+</head><body>
 <div id="fondo"></div><canvas id="cielo"></canvas><button class="flecha" id="ant" aria-label="Misterio anterior" hidden>◀</button><button class="flecha" id="sig" aria-label="Misterio siguiente" hidden>▶</button>
 <main id="inicio"><div class="caja">
 <i class="maria" id="portada" role="img" aria-label="La Virgen María en oración"></i><h1>Santo Rosario</h1><p id="dia"></p>
@@ -258,7 +259,7 @@ d.innerHTML='<form method="dialog"><p>'+(ios?'En Safari, toca el botón <b>Compa
 </script><script>
 // compartir el rosario por WhatsApp con el link de la página
 (()=>{const a=document.createElement('a');a.id='compartir';a.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3 11 14M22 3l-7 19-4-8-8-4z"/></svg><span>Compartirlo por WhatsApp</span>';a.target='_blank';a.rel='noopener';
-const texto='🌹 Como una madre, María te guarda un lugar a su lado, sin prisa y tal como estás.\n\nCuando quieras, aquí puedes descansar el corazón con ella:\n'+location.href.split(/[?#]/)[0];
+const texto='🌹 María te espera. ¿Rezamos?\nhttps://jo2001han.github.io/Rosario/';
 a.href='https://wa.me/?text='+encodeURIComponent(texto);document.querySelector('#inicio .caja').append(a)})();
 </script><script>
 // letra y color: se escogen la primera vez y quedan en el botón de arriba
@@ -271,4 +272,14 @@ for(const [n,v] of [['Pequeña',21],['Mediana',26],['Grande',32]]){const b=docum
 d.querySelector('.ok').onclick=()=>d.close();d.onclose=()=>{try{localStorage.setItem('rosario-letra',t)}catch(e){}};
 const abre=document.createElement('button');abre.type='button';abre.id='abre-aa';abre.textContent='Aa';abre.setAttribute('aria-label','Letra y color');abre.onclick=()=>d.showModal();$('inicio').append(abre);
 poner();if(!lee())d.showModal()})();
+</script><script>
+// portada limpia: las demás opciones van en el menú de la derecha
+(()=>{const m=document.createElement('dialog');m.id='menu';m.innerHTML='<button type="button" class="cerrar" aria-label="Cerrar menú">✕</button>';
+const b=document.createElement('button');b.type='button';b.id='abre-menu';b.textContent='☰';b.setAttribute('aria-label','Menú');b.onclick=()=>m.showModal();
+m.append($('opciones'),...document.querySelectorAll('#inicio .panel'));
+for(const id of['compartir','instalar','abre-aa']){const e=$(id);if(e)m.append(e)}
+$('abre-aa').textContent='Aa  Letra y color';
+m.querySelector('.cerrar').onclick=()=>m.close();
+m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#grupos button'))m.close()});
+$('inicio').append(b);document.body.append(m)})();
 </script></body></html>
